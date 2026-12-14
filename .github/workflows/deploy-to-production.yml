@@ -164,6 +164,5 @@ jobs:
             export ENVIRONMENT=${{ env.ENVIRONMENT }}
             export DEPLOYMENT_TAG=${{ inputs.tag }}
             task deploy
-            docker images --filter dangling=true | grep "${{ env.DOCKER_IMAGE_NAME }}" | awk '{print $3}'| xargs --no-run-if-empty docker rmi || true
-            docker images --filter dangling=true | grep ${{ env.DOCKER_APP_DATABASE_IMAGE_NAME }} | awk '{print $3}'| xargs --no-run-if-empty docker rmi || true
+            docker image prune --all --force --filter "label=org.opencontainers.image.source=https://github.com/${{ github.repository }}"
             docker logout ${{ env.DOCKER_REGISTRY }}
